@@ -1,0 +1,12 @@
+.git
+.gitignore
+data
+backups
+*.enc
+*.key
+.vault.key
+auth.json
+.env
+.env.*
+node_modules
+README.md

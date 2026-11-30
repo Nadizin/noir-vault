@@ -1,0 +1,39 @@
+name: noir-vault
+
+services:
+  noir-vault:
+    image: node:22-alpine
+    container_name: noir-vault
+    restart: unless-stopped
+    working_dir: /app
+    command: ["node", "/app/server.js"]
+    ports:
+      - "8790:3090"
+    environment:
+      - NODE_ENV=production
+      - PORT=3090
+      - DATA_DIR=/app/data
+      - TZ=America/Sao_Paulo
+    volumes:
+      - type: bind
+        source: /DATA/AppData/noir-vault
+        target: /app
+
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: noir-vault
+  author: NOIR
+  category: Security
+  description:
+    en_us: "Minimalist self-hosted password & secret text vault with pure-black UI, AES-256-GCM encryption, and browser CSV import/export."
+    pt_br: "Cofre pessoal minimalista de senhas e textos com tema preto, criptografia AES-256-GCM e importação/exportação CSV de navegadores."
+  developer: NOIR
+  icon: "http://localhost:8790/icon.svg"
+  port_map: "8790"
+  scheme: http
+  index: /
+  title:
+    en_us: "NOIR Vault"
+    pt_br: "NOIR — Senhas"

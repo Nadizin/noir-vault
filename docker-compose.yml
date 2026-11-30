@@ -1,0 +1,16 @@
+name: noir-vault
+
+services:
+  noir-vault:
+    build: .
+    container_name: noir-vault
+    restart: unless-stopped
+    ports:
+      - "8790:3090"
+    environment:
+      - NODE_ENV=production
+      - PORT=3090
+      - DATA_DIR=/app/data
+      - TZ=America/Sao_Paulo
+    volumes:
+      - ./data:/app/data

@@ -1,0 +1,16 @@
+# Vault data, keys & backups — NEVER commit
+data/
+backups/
+*.enc
+*.key
+.vault.key
+auth.json
+
+# Environment & OS files
+.env
+.env.*
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tmp.*

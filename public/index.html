@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
+</head>
+<body>
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- First-Time Setup View (only shown when no user exists yet) -->
+  <main id="setup-view" class="login-view hidden">
+    <section class="login-card" aria-label="Configuração inicial">
+      <div class="login-brand">
+        <img src="/icon.svg" alt="" class="brand-mark" width="38" height="38" />
+        <div class="brand-text">
+          <span class="brand-name">NOIR</span>
+          <span class="brand-sub">Primeiro acesso · criar conta</span>
+        </div>
+      </div>
+
+      <form id="setup-form" class="login-form" autocomplete="off">
+        <label class="field">
+          <span class="field-label">Escolha seu usuário</span>
+          <input id="setup-user" name="username" type="text" autocomplete="off" placeholder="Ex: admin" required spellcheck="false" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Crie sua senha</span>
+          <div class="input-with-action">
+            <input id="setup-pass" name="password" type="password" autocomplete="new-password" placeholder="Mínimo 4 caracteres" required />
+            <button type="button" class="icon-btn-inline" id="toggle-setup-pass" title="Mostrar ou ocultar" aria-label="Mostrar ou ocultar senha">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Confirme a senha</span>
+          <input id="setup-pass-confirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Repita a senha" required />
+        </label>
+
+        <p id="setup-error" class="form-error hidden"></p>
+
+        <button type="submit" id="setup-submit" class="btn btn-primary btn-full">Criar acesso e entrar</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Discreet Login View -->
+  <main id="login-view" class="login-view hidden">
+    <section class="login-card" aria-label="Acesso">
+      <div class="login-brand">
+        <img src="/icon.svg" alt="" class="brand-mark" width="38" height="38" />
+        <div class="brand-text">
+          <span class="brand-name">NOIR</span>
+          <span class="brand-sub">Registro privado</span>
+        </div>
+      </div>
+
+      <form id="login-form" class="login-form" autocomplete="on">
+        <label class="field">
+          <span class="field-label">Usuário</span>
+          <input id="login-user" name="username" type="text" autocomplete="username" required spellcheck="false" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Senha</span>
+          <div class="input-with-action">
+            <input id="login-pass" name="password" type="password" autocomplete="current-password" required />
+            <button type="button" class="icon-btn-inline" id="toggle-login-pass" title="Mostrar ou ocultar" aria-label="Mostrar ou ocultar senha">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+
+        <p id="login-error" class="form-error hidden"></p>
+
+        <button type="submit" id="login-submit" class="btn btn-primary btn-full">Entrar</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Main Vault Workspace -->
+  <div id="app-view" class="app-view hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-inline">
+          <img src="/icon.svg" alt="" width="24" height="24" class="brand-mark-sm" />
+          <span class="brand-name-sm">NOIR</span>
+          <span class="status-dot" title="Sessão ativa"></span>
+        </div>
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" type="search" placeholder="Buscar por site, usuário, tag ou campo..." autocomplete="off" spellcheck="false" />
+          <kbd class="kbd-hint">/</kbd>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="item-counter" class="counter-pill">0 itens</span>
+        <button id="btn-new" class="btn btn-primary">+ Novo</button>
+        <button id="btn-import" class="btn btn-ghost">Importar CSV</button>
+        <button id="btn-settings" class="btn btn-icon" title="Configurações" aria-label="Configurações">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button id="btn-lock" class="btn btn-icon" title="Bloquear" aria-label="Bloquear">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Filter bar -->
+    <nav id="filter-bar" class="filter-bar" aria-label="Filtros"></nav>
+
+    <!-- Split Obsidian Ledger -->
+    <div id="workspace" class="workspace">
+      <aside class="ledger-list-pane" aria-label="Lista de registros">
+        <div class="list-toolbar">
+          <select id="sort-select" class="sort-select" aria-label="Ordenar lista">
+            <option value="recent">Ordenar: Recentes</option>
+            <option value="az">Ordenar: Nome (A–Z)</option>
+            <option value="za">Ordenar: Nome (Z–A)</option>
+            <option value="tag">Ordenar: Por tag</option>
+            <option value="oldest">Ordenar: Mais antigos</option>
+          </select>
+          <button type="button" id="btn-toggle-select" class="btn-mini">Selecionar</button>
+        </div>
+
+        <div id="bulk-bar" class="bulk-bar hidden">
+          <div class="bulk-top">
+            <span id="bulk-count" class="bulk-count">0 selecionados</span>
+            <div class="bulk-links">
+              <button type="button" id="bulk-select-all" class="btn-mini">Todos</button>
+              <button type="button" id="bulk-clear" class="btn-mini">Limpar</button>
+            </div>
+          </div>
+          <div class="bulk-actions">
+            <input id="bulk-tag-input" type="text" list="tags-datalist" placeholder="Tag (vazio limpa)" class="bulk-tag-input" />
+            <button type="button" id="bulk-apply-tag" class="btn-mini">Aplicar tag</button>
+            <button type="button" id="bulk-fav" class="btn-mini" title="Marcar como favorito">★</button>
+            <button type="button" id="bulk-delete" class="btn-mini btn-mini-danger">Excluir</button>
+          </div>
+        </div>
+
+        <div id="items-list" class="items-list"></div>
+      </aside>
+
+      <section id="detail-pane" class="detail-pane" aria-label="Detalhes do registro">
+        <div id="detail-empty" class="detail-empty">
+          <div class="empty-sigil"></div>
+          <p class="empty-title">Nenhum registro selecionado</p>
+          <p class="empty-sub">Escolha um item na lista, crie um novo ou importe um arquivo <code>.csv</code> do seu navegador.</p>
+          <div class="empty-actions">
+            <button id="empty-new" class="btn btn-primary">+ Novo registro</button>
+            <button id="empty-import" class="btn btn-ghost">Importar CSV</button>
+          </div>
+        </div>
+        <div id="detail-content" class="detail-content hidden"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Add / Edit Item Modal -->
+  <div id="modal-item" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-item-title">
+    <div class="modal-card modal-md">
+      <header class="modal-header">
+        <h2 id="modal-item-title">Novo registro</h2>
+        <button type="button" class="btn-close" data-close="modal-item" aria-label="Fechar">&times;</button>
+      </header>
+      <form id="item-form" class="modal-body">
+        <input type="hidden" id="item-id" />
+        <input type="hidden" id="item-type" value="login" />
+
+        <div class="type-switcher" role="group" aria-label="Tipo de registro">
+          <button type="button" class="type-btn active" data-item-type="login">Login / Senha</button>
+          <button type="button" class="type-btn" data-item-type="note">Texto / .txt</button>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span class="field-label" id="item-title-label">Nome / Serviço</span>
+            <input id="item-title" type="text" autocomplete="off" placeholder="Ex: GitHub, Banco, Streaming" required />
+          </label>
+          <label class="field">
+            <span class="field-label">Tag / Categoria</span>
+            <input id="item-tag" type="text" autocomplete="off" list="tags-datalist" placeholder="Ex: Trabalho, Finanças, Jogos" />
+            <datalist id="tags-datalist"></datalist>
+          </label>
+        </div>
+
+        <div id="item-login-fields" class="form-section">
+          <label class="field">
+            <span class="field-label">Site / URL</span>
+            <input id="item-url" type="text" autocomplete="off" placeholder="https://..." spellcheck="false" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Usuário / E-mail / Login</span>
+            <input id="item-username" type="text" autocomplete="off" placeholder="usuario@exemplo.com" spellcheck="false" />
+          </label>
+
+          <div class="field">
+            <div class="field-label-row">
+              <span class="field-label">Senha</span>
+              <div class="gen-controls">
+                <select id="gen-length" class="mini-select" title="Tamanho da senha">
+                  <option value="16">16 chars</option>
+                  <option value="20" selected>20 chars</option>
+                  <option value="24">24 chars</option>
+                </select>
+                <label class="mini-check" title="Incluir símbolos">
+                  <input id="gen-symbols" type="checkbox" checked />
+                  <span>Símbolos</span>
+                </label>
+                <button type="button" id="btn-generate-pw" class="btn-mini">Gerar senha</button>
+              </div>
+            </div>
+            <div class="input-with-action">
+              <input id="item-password" type="password" class="mono" autocomplete="new-password" placeholder="Digite ou gere uma senha" spellcheck="false" />
+              <button type="button" class="icon-btn-inline" id="toggle-item-pass" title="Mostrar ou ocultar" aria-label="Mostrar ou ocultar senha">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Additional Accounts for the same site -->
+          <div class="custom-fields-section">
+            <div class="field-label-row">
+              <span class="field-label">Outras contas neste mesmo site (opcional)</span>
+              <button type="button" id="btn-add-account" class="btn-mini">+ Adicionar conta</button>
+            </div>
+            <div id="accounts-builder" class="accounts-builder"></div>
+          </div>
+
+          <!-- Dynamic Custom Fields -->
+          <div class="custom-fields-section">
+            <div class="field-label-row">
+              <span class="field-label">Campos extras (PIN, CPF, 2FA, recuperação...)</span>
+              <button type="button" id="btn-add-custom-field" class="btn-mini">+ Adicionar campo</button>
+            </div>
+            <div id="custom-fields-builder" class="custom-fields-builder"></div>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Notas / Observações</span>
+            <textarea id="item-notes" rows="3" placeholder="Anotações adicionais..."></textarea>
+          </label>
+        </div>
+
+        <div id="item-note-fields" class="form-section hidden">
+          <label class="field">
+            <span class="field-label">Conteúdo (.txt)</span>
+            <textarea id="item-note-body" class="mono note-textarea" rows="10" placeholder="Cole códigos de recuperação, chaves, anotações ou qualquer texto importante..." spellcheck="false"></textarea>
+          </label>
+          <label class="check-row">
+            <input id="item-hide-content" type="checkbox" />
+            <span>Ocultar conteúdo por padrão (mostrar só ao clicar)</span>
+          </label>
+        </div>
+
+        <label class="check-row">
+          <input id="item-favorite" type="checkbox" />
+          <span>Marcar como favorito</span>
+        </label>
+
+        <p id="item-form-error" class="form-error hidden"></p>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modal-item">Cancelar</button>
+          <button type="submit" id="btn-save-item" class="btn btn-primary">Salvar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Import CSV Modal -->
+  <div id="modal-import" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-import-title">
+    <div class="modal-card modal-lg">
+      <header class="modal-header">
+        <h2 id="modal-import-title">Importar senhas (.csv)</h2>
+        <button type="button" class="btn-close" data-close="modal-import" aria-label="Fechar">&times;</button>
+      </header>
+
+      <div class="modal-body">
+        <div id="csv-dropzone" class="dropzone" tabindex="0">
+          <input id="csv-file-input" type="file" accept=".csv,.txt,text/csv" class="hidden" />
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p class="drop-title">Arraste o arquivo <code>.csv</code> aqui ou clique para escolher</p>
+          <p class="drop-sub">Compatível com Google Chrome, Edge, Brave, Firefox, Safari (macOS) e Bitwarden</p>
+        </div>
+
+        <details class="cheat-sheet">
+          <summary>Como exportar o arquivo .csv do seu navegador</summary>
+          <ul>
+            <li><strong>Google Chrome / Brave / Edge:</strong> Configurações → Preenchimento automático / Senhas → <em>Exportar senhas</em> (salva um arquivo <code>.csv</code>).</li>
+            <li><strong>Mozilla Firefox:</strong> Menu (≡) → Senhas → ícone <code>⋯</code> no canto superior direito → <em>Exportar contas…</em> (<code>.csv</code>).</li>
+            <li><strong>Safari (macOS):</strong> App <em>Senhas</em> (ou Ajustes → Senhas) → Arquivo → <em>Exportar Todas as Senhas…</em> (<code>.csv</code>).</li>
+          </ul>
+        </details>
+
+        <div id="import-preview-area" class="import-preview hidden">
+          <div class="preview-summary">
+            <span id="preview-format-pill" class="pill pill-accent"></span>
+            <span id="preview-counts" class="preview-counts"></span>
+          </div>
+
+          <div id="import-dup-banner" class="import-dup-banner hidden"></div>
+
+          <label class="field">
+            <span class="field-label">Como tratar duplicatas detectadas:</span>
+            <select id="import-mode">
+              <option value="skip_duplicates" selected>Ignorar duplicatas e manter o cofre atual (recomendado)</option>
+              <option value="update_duplicates">Atualizar quando a senha for diferente e ignorar idênticas</option>
+              <option value="skip_exact">Ignorar só idênticas (guardar senhas diferentes separadas)</option>
+              <option value="import_all">Importar tudo (sem filtrar duplicatas)</option>
+            </select>
+          </label>
+
+          <div class="preview-table-wrap">
+            <table class="preview-table">
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th>Nome</th>
+                  <th>Site</th>
+                  <th>Usuário</th>
+                  <th>Senha</th>
+                </tr>
+              </thead>
+              <tbody id="import-preview-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <p id="import-error" class="form-error hidden"></p>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modal-import">Cancelar</button>
+          <button type="button" id="btn-commit-import" class="btn btn-primary hidden">Confirmar importação</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Organize & Duplicates Modal -->
+  <div id="modal-organize" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-organize-title">
+    <div class="modal-card modal-lg">
+      <header class="modal-header">
+        <h2 id="modal-organize-title">Organizar & Limpeza</h2>
+        <button type="button" class="btn-close" data-close="modal-organize" aria-label="Fechar">&times;</button>
+      </header>
+
+      <div class="org-tabs" role="tablist">
+        <button type="button" class="org-tab active" data-org-tab="duplicates" role="tab">Duplicatas</button>
+        <button type="button" class="org-tab" data-org-tab="autocat" role="tab">Auto-organizar</button>
+        <button type="button" class="org-tab" data-org-tab="tags" role="tab">Gerenciar tags</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab: Verified Duplicates -->
+        <div id="org-pane-duplicates" class="org-pane">
+          <div class="org-intro">
+            <p class="muted-text">
+              <strong>Duplicatas verificadas</strong> são registros idênticos (mesmo site, mesmo usuário e exatamente a mesma senha). Um backup automático é salvo antes de qualquer remoção.
+            </p>
+            <div class="dup-toolbar">
+              <span id="dup-summary" class="preview-counts">Verificando...</span>
+              <button type="button" id="btn-remove-exact-dups" class="btn btn-primary hidden">Remover duplicatas verificadas</button>
+            </div>
+          </div>
+
+          <div id="dup-exact-list" class="dup-groups"></div>
+
+          <div id="dup-conflict-section" class="dup-conflict-section hidden">
+            <div class="cred-label" style="margin-bottom:8px;">Mesmo site e usuário, mas com senhas diferentes (revisão manual)</div>
+            <div id="dup-conflict-list" class="dup-groups"></div>
+          </div>
+
+          <div id="dup-selected-bar" class="row-end hidden" style="margin-top:6px;">
+            <button type="button" id="btn-remove-selected-dups" class="btn btn-danger-ghost">Remover itens marcados</button>
+          </div>
+        </div>
+
+        <!-- Tab: Auto-categorize -->
+        <div id="org-pane-autocat" class="org-pane hidden">
+          <div class="org-intro">
+            <p class="muted-text">
+              Classifica automaticamente seus itens sem tag em categorias limpas (Bancos, Jogos, Redes Sociais, Streaming, Compras, IA, Dev &amp; Tech, E-mail, Governo, Servidor) com base no domínio.
+            </p>
+            <div class="dup-toolbar">
+              <label class="mini-check">
+                <input id="autocat-overwrite" type="checkbox" />
+                <span>Incluir itens que já possuem tag</span>
+              </label>
+              <button type="button" id="btn-apply-autocat" class="btn btn-primary hidden">Aplicar tags sugeridas</button>
+            </div>
+          </div>
+
+          <div id="autocat-status" class="preview-counts"></div>
+          <div id="autocat-preview-wrap" class="preview-table-wrap hidden">
+            <table class="preview-table">
+              <thead>
+                <tr>
+                  <th>Registro</th>
+                  <th>Site</th>
+                  <th>Tag atual</th>
+                  <th>Sugestão</th>
+                </tr>
+              </thead>
+              <tbody id="autocat-preview-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab: Tag Manager -->
+        <div id="org-pane-tags" class="org-pane hidden">
+          <p class="muted-text">Renomeie categorias em massa ou remova a etiqueta sem apagar nenhuma senha.</p>
+          <div id="tags-manager-list" class="tags-manager-list"></div>
+        </div>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close="modal-organize">Fechar</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+    <div class="modal-card modal-md">
+      <header class="modal-header">
+        <h2 id="modal-settings-title">Configurações</h2>
+        <button type="button" class="btn-close" data-close="modal-settings" aria-label="Fechar">&times;</button>
+      </header>
+
+      <div class="modal-body">
+        <div class="stats-grid" id="settings-stats"></div>
+
+        <div class="settings-block">
+          <h3>Limpeza e organização</h3>
+          <p class="muted-text">Remova duplicatas verificadas, organize tags automaticamente ou renomeie categorias.</p>
+          <button type="button" id="btn-settings-organize" class="btn btn-ghost">Duplicatas e tags</button>
+        </div>
+
+        <div class="settings-block">
+          <h3>Exportar senhas (.csv) para navegadores</h3>
+          <p class="muted-text">Gera um arquivo <code>.csv</code> pronto para importar direto no navegador escolhido.</p>
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label">Formato do navegador</span>
+              <select id="export-format">
+                <option value="chrome" selected>Chrome / Edge / Brave / Opera</option>
+                <option value="firefox">Mozilla Firefox</option>
+                <option value="safari">Safari / Apple Senhas</option>
+                <option value="bitwarden">Bitwarden</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Escopo</span>
+              <select id="export-tag">
+                <option value="">Todas as senhas</option>
+              </select>
+            </label>
+          </div>
+          <div class="row-end">
+            <button type="button" id="btn-export-csv" class="btn btn-primary">Baixar .csv para navegador</button>
+          </div>
+        </div>
+
+        <div class="settings-block">
+          <div class="field-label-row">
+            <h3>Backups internos do cofre</h3>
+            <div class="cred-btns">
+              <button type="button" id="btn-create-backup" class="btn-mini">+ Criar backup</button>
+            </div>
+          </div>
+          <p class="muted-text">Backups internos criptografados são salvos automaticamente antes de importações e limpezas. Você pode restaurar ou apagar quando quiser.</p>
+          <div class="field-label-row">
+            <span id="backups-summary" class="preview-counts">Carregando backups...</span>
+            <button type="button" id="btn-delete-all-backups" class="btn-mini btn-mini-danger hidden">Apagar todos</button>
+          </div>
+          <div id="backups-list" class="backups-list"></div>
+        </div>
+
+        <form id="credentials-form" class="settings-block">
+          <h3>Alterar usuário e senha de acesso</h3>
+          <label class="field">
+            <span class="field-label">Senha atual</span>
+            <input id="cred-current" type="password" required autocomplete="current-password" />
+          </label>
+          <div class="grid-2">
+            <label class="field">
+              <span class="field-label">Novo usuário</span>
+              <input id="cred-user" type="text" required spellcheck="false" />
+            </label>
+            <label class="field">
+              <span class="field-label">Nova senha (opcional)</span>
+              <input id="cred-new-pass" type="password" placeholder="Deixe vazio para manter" autocomplete="new-password" />
+            </label>
+          </div>
+          <p id="cred-error" class="form-error hidden"></p>
+          <div class="row-end">
+            <button type="submit" class="btn btn-primary">Atualizar acesso</button>
+          </div>
+        </form>
+
+        <footer class="modal-footer between">
+          <button type="button" id="btn-settings-lock" class="btn btn-danger-ghost">Bloquear cofre</button>
+          <button type="button" class="btn btn-ghost" data-close="modal-settings">Fechar</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js?v=11"></script>
+</body>
+</html>

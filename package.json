@@ -1,0 +1,13 @@
+{
+  "name": "noir-vault",
+  "version": "1.0.0",
+  "description": "Self-hosted minimalist password & secret text vault with pure-black UI, AES-256-GCM encryption at rest, multi-account entries, and browser CSV import/export.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
