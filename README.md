@@ -1,94 +1,134 @@
-# NOIR Vault
+<a id="readme-top"></a>
 
-> Cofre pessoal minimalista de senhas e textos privados — self-hosted em Docker, zero dependências externas, criptografia **AES-256-GCM** em disco e visual discreto em preto puro (`#000000`).
+[![Stargazers][stars-shield]][stars-url]
+[![Issues][issues-shield]][issues-url]
+[![License][license-shield]][license-url]
 
-*Minimalist self-hosted password & secret note vault built on pure Node.js 22 built-ins (`node:crypto`, `node:http`, `node:fs`), designed for private home servers (Docker, ZimaOS, CasaOS, Tailscale).*
+<br />
+<div align="center">
+  <a href="https://github.com/Nadizin/noir-vault">
+    <img src="public/icon.svg" alt="Logo NOIR Vault" width="80" height="80">
+  </a>
 
----
+  <h3 align="center">NOIR Vault</h3>
 
-## Principais recursos
+  <p align="center">
+    Cofre self-hosted minimalista de senhas e textos privados com criptografia AES-256-GCM e tema preto puro.
+    <br />
+    <a href="https://github.com/Nadizin/noir-vault"><strong>Explorar repositório »</strong></a>
+    <br />
+    <br />
+    <a href="https://github.com/Nadizin/noir-vault/issues/new?labels=bug">Reportar Bug</a>
+    &middot;
+    <a href="https://github.com/Nadizin/noir-vault/issues/new?labels=enhancement">Sugerir Melhoria</a>
+  </p>
+</div>
 
-- **Simples e direto:** acesso único protegido por hash `scrypt` + sessão `HttpOnly`. Na primeira execução, o app abre automaticamente a tela de **Primeiro acesso** para criação do usuário e senha.
-- **Criptografia real em repouso (`AES-256-GCM`):** nenhuma senha, usuário ou anotação fica salva em texto aberto no disco (`vault.enc` com IV aleatório de 12 bytes, tag de autenticação de 16 bytes e escrita atômica anti-corrupção).
-- **Zero dependências (`0` pacotes npm) e zero chamadas externas:** roda 100% offline usando apenas módulos nativos do Node.js 22 (`node:22-alpine`), sem telemetria, sem CDNs externos e sem vazamento de domínios via favicons.
-- **Múltiplas contas no mesmo site:** adicione quantos pares de `usuário + senha` quiser dentro de um único registro (ex.: *Principal*, *Trabalho*, *Secundária*), cada um com cópia em 1 clique e visualização individual.
-- **Registros de Texto / `.txt`:** guarde códigos de recuperação, chaves SSH, tokens ou anotações livres criptografadas no mesmo cofre, com opção de ocultar o conteúdo por padrão e baixar em `.txt`.
-- **Campos extras personalizados:** adicione PIN, CPF, 2FA/OTP, perguntas de segurança ou qualquer campo chave/valor com máscara opcional.
-- **Importação e exportação `.csv` multi-navegador:**
-  - Compatível com **Google Chrome, Edge, Brave, Opera, Mozilla Firefox, Safari (macOS/iOS) e Bitwarden** (incluindo CSVs separados por `;`).
-  - Detecção inteligente de **duplicatas entre navegadores** pelo domínio raiz + usuário + senha antes de importar.
-  - Exportação `.csv` limpa pronta para reimportar em navegadores (ignorando automaticamente notas `.txt`).
-- **Organização e limpeza:**
-  - Detector de **duplicatas verificadas** em 1 clique + revisão separada para conflitos de senha.
-  - **Auto-organização por domínio** (sugere categorias automaticamente para itens sem tag).
-  - Ordenação (*Recentes*, *A–Z*, *Z–A*, *Por tag*, *Mais antigos*), seleção múltipla em lote e gerenciador de backups criptografados integrado.
+<details>
+  <summary>Índice</summary>
+  <ol>
+    <li>
+      <a href="#sobre-o-projeto">Sobre o Projeto</a>
+      <ul>
+        <li><a href="#feito-com">Feito Com</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#comecando">Começando</a>
+      <ul>
+        <li><a href="#pre-requisitos">Pré-requisitos</a></li>
+        <li><a href="#instalacao">Instalação</a></li>
+      </ul>
+    </li>
+    <li><a href="#uso">Uso</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#licenca">Licença</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ol>
+</details>
 
----
+## Sobre o Projeto
 
-## Como rodar com Docker Compose
+O **NOIR Vault** é um cofre pessoal self-hosted para senhas e anotações confidenciais, escrito apenas com módulos nativos do **Node.js 22** (`node:crypto`, `node:http`, `node:fs`), sem pacotes externos do npm e sem chamadas para fora da sua rede.
 
-```bash
-git clone https://github.com/Nadizin/noir-vault.git
-cd noir-vault
-docker compose up -d
-```
+O que ele entrega:
+- **Criptografia em repouso (`AES-256-GCM`)**: o arquivo `vault.enc` usa IV aleatório de 12 bytes, tag de autenticação de 16 bytes e escrita atômica para evitar corrupção. O login é protegido por hash `scrypt` e sessão `HttpOnly`.
+- **Zero dependências externas**: roda 100% offline em `node:22-alpine`, sem telemetria, CDNs ou vazamento de domínios via favicons.
+- **Múltiplas contas e campos extras**: guarde vários pares de usuário e senha dentro do mesmo serviço, além de campos personalizados (PIN, 2FA/OTP, perguntas de segurança) e notas em texto puro com download em `.txt`.
+- **Importação e exportação `.csv`**: lê exportações de Chrome, Edge, Brave, Opera, Firefox, Safari e Bitwarden (incluindo `;`), detecta duplicatas pelo domínio raiz antes de importar e exporta `.csv` limpo.
+- **Organização e backup**: detector de duplicatas verificadas, auto-organização por domínio, ações em lote e gerenciador de backups criptografados.
 
-Acesse no navegador:
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
-```text
-http://localhost:8790
-```
+### Feito Com
 
-No primeiro acesso, escolha seu **usuário** e **senha** na tela inicial. Os dados criptografados ficam persistidos na pasta `./data`.
+* [![Node.js][node-shield]][node-url]
+* [![JavaScript][js-shield]][js-url]
+* [![Docker][docker-shield]][docker-url]
 
----
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
-## Instalação no ZimaOS / CasaOS
+## Começando
 
-1. Copie os arquivos do projeto para `/DATA/AppData/noir-vault`.
-2. Importe o arquivo [`zimaos-compose.yml`](./zimaos-compose.yml) na interface de **Custom Install (Docker Compose)** do ZimaOS/CasaOS.
-3. Abra a porta `8790` e conclua o cadastro inicial no navegador.
+### Pré-requisitos
 
-### Variáveis de ambiente opcionais
+- Docker e Docker Compose instalados.
 
-| Variável | Padrão | Descrição |
-| :--- | :--- | :--- |
-| `PORT` | `3090` | Porta interna do servidor HTTP dentro do container |
-| `DATA_DIR` | `/app/data` | Diretório persistente para `.vault.key`, `auth.json`, `vault.enc` e `backups/` |
-| `TZ` | `America/Sao_Paulo` | Fuso horário usado nos registros e backups |
-| `VAULT_USER` | *(vazio)* | Opcional: pré-inicializa o usuário apenas se `auth.json` ainda não existir |
-| `VAULT_PASS` | *(vazio)* | Opcional: pré-inicializa a senha apenas se `auth.json` ainda não existir |
+### Instalação
 
----
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/Nadizin/noir-vault.git
+   cd noir-vault
+   ```
+2. Suba o container:
+   ```bash
+   docker compose up -d
+   ```
 
-## Estrutura do projeto
+Para **ZimaOS / CasaOS**, copie os arquivos para `/DATA/AppData/noir-vault` e importe o `zimaos-compose.yml` pela opção **Custom Install (Docker Compose)**.
 
-```text
-noir-vault/
-├── Dockerfile             # Imagem leve baseada em node:22-alpine
-├── docker-compose.yml     # Compose padrão para qualquer servidor Docker
-├── zimaos-compose.yml     # Manifesto pronto para ZimaOS / CasaOS
-├── package.json           # Metadados (zero dependências externas)
-├── server.js              # Servidor HTTP, autenticação scrypt, API REST e backups
-├── lib/
-│   ├── crypto.js          # AES-256-GCM, geração de chave 256-bit e escrita atômica
-│   └── csv.js             # Parser RFC 4180 e importação/exportação multi-navegador
-└── public/
-    ├── index.html         # Interface web (PT-BR)
-    ├── styles.css         # Tema escuro minimalista (#000000)
-    ├── app.js             # Lógica do cliente (zero frameworks externos)
-    └── icon.svg           # Ícone vetorial do app
-```
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
----
+## Uso
 
-## Segurança e backups
+Acesse `http://localhost:8790` no navegador. No primeiro acesso, o app exibe a tela de cadastro inicial para definir usuário e senha mestra. Todos os dados criptografados ficam salvos na pasta `./data`.
 
-- A chave mestra de 32 bytes (`.vault.key`) e o arquivo `vault.enc` são gerados automaticamente no primeiro uso dentro de `DATA_DIR` com permissão restrita (`0600`).
-- **Importante:** para fazer backup completo fora do servidor, salve juntos os arquivos `data/.vault.key` e `data/vault.enc` (sem a `.vault.key`, não é possível descriptografar `vault.enc`), ou exporte suas senhas em `.csv` nas **Configurações**.
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
----
+## Roadmap
+
+- [x] Criptografia `AES-256-GCM` com escrita atômica e zero dependências npm
+- [x] Importação `.csv` compatível com Chrome, Edge, Brave, Opera, Firefox, Safari e Bitwarden
+- [x] Suporte pronto para Docker e ZimaOS/CasaOS
+- [ ] Adicionar captura de tela do cofre em `#000000` ao repositório
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
 ## Licença
 
-Distribuído sob a licença [MIT](./LICENSE).
+Distribuído sob a licença **MIT**. Veja [LICENSE](./LICENSE) para mais detalhes.
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+## Contato
+
+Daniel (Nadizin) - [GitHub](https://github.com/Nadizin)
+
+Link do Projeto: [https://github.com/Nadizin/noir-vault](https://github.com/Nadizin/noir-vault)
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+<!-- MARKDOWN LINKS & IMAGES -->
+[stars-shield]: https://img.shields.io/github/stars/Nadizin/noir-vault.svg?style=for-the-badge
+[stars-url]: https://github.com/Nadizin/noir-vault/stargazers
+[issues-shield]: https://img.shields.io/github/issues/Nadizin/noir-vault.svg?style=for-the-badge
+[issues-url]: https://github.com/Nadizin/noir-vault/issues
+[license-shield]: https://img.shields.io/github/license/Nadizin/noir-vault.svg?style=for-the-badge
+[license-url]: ./LICENSE
+[node-shield]: https://img.shields.io/badge/Node.js%2022-339933?style=for-the-badge&logo=nodedotjs&logoColor=white
+[node-url]: https://nodejs.org/
+[js-shield]: https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black
+[js-url]: https://developer.mozilla.org/docs/Web/JavaScript
+[docker-shield]: https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
+[docker-url]: https://www.docker.com/
