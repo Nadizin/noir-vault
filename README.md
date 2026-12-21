@@ -41,7 +41,7 @@
       </ul>
     </li>
     <li><a href="#uso">Uso</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#estrutura-do-projeto">Estrutura do Projeto</a></li>
     <li><a href="#licenca">Licença</a></li>
     <li><a href="#contato">Contato</a></li>
   </ol>
@@ -96,12 +96,16 @@ Acesse `http://localhost:8790` no navegador. No primeiro acesso, o app exibe a t
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
-## Roadmap
+## Estrutura do Projeto
 
-- [x] Criptografia `AES-256-GCM` com escrita atômica e zero dependências npm
-- [x] Importação `.csv` compatível com Chrome, Edge, Brave, Opera, Firefox, Safari e Bitwarden
-- [x] Suporte pronto para Docker e ZimaOS/CasaOS
-- [ ] Adicionar captura de tela do cofre em `#000000` ao repositório
+```text
+├── lib/                 # Módulos internos de criptografia (AES-256-GCM) e armazenamento
+├── public/              # Interface web em tema preto puro (#000000) e icon.svg
+├── server.js            # Servidor HTTP nativo em Node.js 22
+├── Dockerfile           # Container em node:22-alpine
+├── docker-compose.yml   # Subida padrão na porta 8790
+└── zimaos-compose.yml   # Manifesto para ZimaOS / CasaOS
+```
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
