@@ -117,7 +117,7 @@ Distribuído sob a licença **MIT**. Veja [LICENSE](./LICENSE) para mais detalhe
 
 ## Contato
 
-Daniel (Nadizin) - [GitHub](https://github.com/Nadizin)
+Nadizin - [GitHub](https://github.com/Nadizin)
 
 Link do Projeto: [https://github.com/Nadizin/noir-vault](https://github.com/Nadizin/noir-vault)
 
