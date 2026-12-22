@@ -49,6 +49,8 @@
 
 ## Sobre o Projeto
 
+[![NOIR Vault Screenshot][product-screenshot]](https://github.com/Nadizin/noir-vault)
+
 O **NOIR Vault** é um cofre pessoal self-hosted para senhas e anotações confidenciais, escrito apenas com módulos nativos do **Node.js 22** (`node:crypto`, `node:http`, `node:fs`), sem pacotes externos do npm e sem chamadas para fora da sua rede.
 
 O que ele entrega:
@@ -100,7 +102,7 @@ Acesse `http://localhost:8790` no navegador. No primeiro acesso, o app exibe a t
 
 ```text
 ├── lib/                 # Módulos internos de criptografia (AES-256-GCM) e armazenamento
-├── public/              # Interface web em tema preto puro (#000000) e icon.svg
+├── public/              # Interface web em tema preto puro (#000000), icon.svg e screenshot.png
 ├── server.js            # Servidor HTTP nativo em Node.js 22
 ├── Dockerfile           # Container em node:22-alpine
 ├── docker-compose.yml   # Subida padrão na porta 8790
@@ -136,3 +138,4 @@ Link do Projeto: [https://github.com/Nadizin/noir-vault](https://github.com/Nadi
 [js-url]: https://developer.mozilla.org/docs/Web/JavaScript
 [docker-shield]: https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
 [docker-url]: https://www.docker.com/
+[product-screenshot]: public/screenshot.png
