@@ -57,12 +57,12 @@
 
 O **NOIR Vault** é um cofre pessoal self-hosted para senhas e anotações confidenciais, escrito apenas com módulos nativos do **Node.js 22** (`node:crypto`, `node:http`, `node:fs`), sem pacotes externos do npm e sem chamadas para fora da sua rede.
 
-O que ele entrega:
-- **Criptografia em repouso (`AES-256-GCM`)**: o arquivo `vault.enc` usa IV aleatório de 12 bytes, tag de autenticação de 16 bytes e escrita atômica para evitar corrupção. O login é protegido por hash `scrypt` e sessão `HttpOnly`.
-- **Zero dependências externas**: roda 100% offline em `node:22-alpine`, sem telemetria, CDNs ou vazamento de domínios via favicons.
-- **Múltiplas contas e campos extras**: guarde vários pares de usuário e senha dentro do mesmo serviço, além de campos personalizados (PIN, 2FA/OTP, perguntas de segurança) e notas em texto puro com download em `.txt`.
-- **Importação e exportação `.csv`**: lê exportações de Chrome, Edge, Brave, Opera, Firefox, Safari e Bitwarden (incluindo `;`), detecta duplicatas pelo domínio raiz antes de importar e exporta `.csv` limpo.
-- **Organização e backup**: detector de duplicatas verificadas, auto-organização por domínio, ações em lote e gerenciador de backups criptografados.
+Principais recursos:
+- **Criptografia em repouso (`AES-256-GCM`)**: salva tudo no arquivo `vault.enc` com IV aleatório de 12 bytes, tag de autenticação de 16 bytes e escrita atômica para evitar corrupção, além de proteger o login com hash `scrypt` e sessão `HttpOnly`.
+- **Sem dependências externas**: funciona totalmente offline em `node:22-alpine`, sem telemetria, CDNs ou exposição de domínios por favicons.
+- **Múltiplas contas e campos extras**: permite guardar vários pares de usuário e senha dentro do mesmo serviço, além de campos personalizados (PIN, 2FA/OTP, perguntas de segurança) e notas em texto puro com download em `.txt`.
+- **Importação e exportação `.csv`**: lê exportações de Chrome, Edge, Brave, Opera, Firefox, Safari e Bitwarden (incluindo `;`), identifica duplicatas pelo domínio raiz antes de importar e gera `.csv` limpo na exportação.
+- **Organização e backup**: inclui detector de duplicatas verificadas, organização automática por domínio, ações em lote e gerenciador de backups criptografados.
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
@@ -98,7 +98,7 @@ Para **ZimaOS / CasaOS**, copie os arquivos para `/DATA/AppData/noir-vault` e im
 
 ## Uso
 
-Acesse `http://localhost:8790` no navegador. No primeiro acesso, o app exibe a tela de cadastro inicial para definir usuário e senha mestra. Todos os dados criptografados ficam salvos na pasta `./data`.
+Acesse `http://localhost:8790` no navegador. No primeiro acesso, a interface exibe a tela de cadastro inicial para você definir usuário e senha mestra. Todos os dados criptografados ficam salvos na pasta `./data`.
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
